@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - HTML Encyclopedia Pro</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <a href="../index.html" class="home-btn" aria-label="Back to Home">🏠 Back to Home</a>
+                    <h1 class="logo">📚 HTML Encyclopedia Pro</h1>
+                </div>
+                <div class="nav-controls">
+                    <button class="theme-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                        🌙
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Welcome Page -->
+            <section id="welcomePage" class="welcome-section">
+                <div class="welcome-header">
+                    <h2>Welcome to the Quiz</h2>
+                    <p>Test your knowledge with 150 carefully crafted questions</p>
+                </div>
+
+                <div class="quiz-modes">
+                    <div class="mode-card" onclick="startNormalQuiz()">
+                        <div class="mode-icon">🎯</div>
+                        <h3>Normal Quiz</h3>
+                        <p>Answer all 150 questions and see your comprehensive results</p>
+                    </div>
+                    <div class="mode-card" onclick="startRandomQuiz()">
+                        <div class="mode-icon">🎲</div>
+                        <h3>Random Quiz</h3>
+                        <p>Answer 10 random questions for a quick test</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Page -->
+            <section id="quizPage" class="quiz-container" style="display: none;">
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span id="questionNumber">Question 1 of 150</span>
+                        <span id="scoreDisplay">Score: 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Score Display -->
+                <div class="score-display">
+                    <div class="score-item">
+                        <div class="score-label">Correct</div>
+                        <div class="score-value" id="correctCount">0</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">Incorrect</div>
+                        <div class="score-value" id="incorrectCount">0</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-label">Skipped</div>
+                        <div class="score-value" id="skippedCount">0</div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-meta">
+                            <span class="question-number" id="questionMeta">Question 1</span>
+                            <span class="question-difficulty" id="difficultyBadge">Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="question-text" id="questionText"></div>
+
+                    <!-- Answer Choices -->
+                    <div class="choices" id="choicesContainer"></div>
+
+                    <!-- Feedback -->
+                    <div class="feedback" id="feedbackBox">
+                        <div class="feedback-title" id="feedbackTitle"></div>
+                        <div class="feedback-text" id="feedbackText"></div>
+                        <div class="explanation" id="explanationText"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="quiz-actions">
+                    <button class="btn btn-secondary btn-action" id="prevBtn" onclick="previousQuestion()">
+                        ← Previous
+                    </button>
+                    <button class="btn btn-primary btn-action" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Next →
+                    </button>
+                    <button class="btn btn-warning btn-action" id="finishBtn" onclick="finishQuiz()" style="display: none;">
+                        Finish Quiz
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Page -->
+            <section id="resultsPage" class="results-page" style="display: none;">
+                <div class="results-header">
+                    <h2>Quiz Complete! 🎉</h2>
+                    <div class="grade-badge" id="gradeBadge"></div>
+                    <div class="results-score" id="finalScore"></div>
+                    <div class="results-message" id="resultMessage"></div>
+                </div>
+
+                <div class="results-details">
+                    <div class="result-stat">
+                        <div class="result-label">Correct</div>
+                        <div class="result-value" id="resultCorrect">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-label">Incorrect</div>
+                        <div class="result-value" id="resultIncorrect">0</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-label">Percentage</div>
+                        <div class="result-value" id="resultPercentage">0%</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-label">Total Questions</div>
+                        <div class="result-value" id="resultTotal">0</div>
+                    </div>
+                </div>
+
+                <!-- Review Section -->
+                <div class="review-section">
+                    <div class="review-header">
+                        <h3>Review Your Answers</h3>
+                        <button class="btn btn-primary btn-small" id="toggleReview" onclick="toggleReview()">
+                            Show Answers
+                        </button>
+                    </div>
+                    <div class="review-items" id="reviewItems"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="quiz-actions" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary btn-action" onclick="restartQuiz()">
+                        Take Quiz Again
+                    </button>
+                    <a href="../index.html" class="btn btn-primary btn-action">
+                        Back to Home
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 HTML Encyclopedia Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/darkmode.js"></script>
+    <script src="../js/scroll.js"></script>
+    <script src="../js/questions.js"></script>
+    <script src="../js/quiz.js"></script>
+</body>
+</html>
